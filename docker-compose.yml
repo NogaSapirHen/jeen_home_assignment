@@ -1,0 +1,26 @@
+# PostgreSQL 16 with the pgvector extension pre-installed.
+# docker instructions:
+# Start it with:   docker compose up -d
+# Stop it with:    docker compose down       (data is kept in the named volume)
+# Reset it with:   docker compose down -v    (deletes all stored data)
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: pgvector-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: documents
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d documents"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

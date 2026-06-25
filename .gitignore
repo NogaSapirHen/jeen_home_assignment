@@ -1,0 +1,17 @@
+.env
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local Postgres data / nested clone
+pgdata/
+jeen_home_assignment/
